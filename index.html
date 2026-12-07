@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml">
+  <title>Universal Controller Tester PRO</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="details.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="app-icon.svg" class="brand-mark-image" alt="">
+        <div><strong>UNIVERSAL</strong><small>CONTROLLER LAB <b>PRO</b></small></div>
+      </div>
+      <div class="side-label">FERRAMENTAS</div>
+      <nav class="main-nav" aria-label="Seções do app">
+        <button class="nav-item active" data-page="overview"><i>◈</i><span>Visão geral</span><kbd>01</kbd></button>
+        <button class="nav-item" data-page="sticks"><i>⌖</i><span>Analógicos</span><kbd>02</kbd></button>
+        <button class="nav-item" data-page="buttons"><i>✣</i><span>Botões e gatilhos</span><kbd>03</kbd></button>
+        <button class="nav-item delay-nav" data-page="delay"><i>◷</i><span>Medidor de delay</span><b class="new-dot"></b></button>
+        <button class="nav-item" data-page="report"><i>▤</i><span>Relatório</span><kbd>05</kbd></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip"><div class="tip-icon">✦</div><strong>Laboratório pronto</strong><p>Teste seu controle com leituras ao vivo ou explore o simulador.</p></div>
+      <div class="side-foot"><span class="pulse-dot"></span> APP LOCAL · SEM COLETA DE DADOS</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="crumb"><span>CONTROL LAB</span><b>/</b><strong id="page-title">Visão geral</strong></div>
+        <div class="top-actions"><span class="local-badge"><i></i> OFFLINE</span><button class="icon-button" id="rescan" title="Atualizar lista de controles" aria-label="Atualizar lista">↻</button><div class="avatar">G</div></div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-overview">
+          <div class="hero-row">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> FERRAMENTA DE DIAGNÓSTICO</div><h1>Seu controle,<br><em>em cada detalhe.</em></h1><p class="hero-copy">Leituras em tempo real, testes precisos e um diagnóstico fácil de entender.</p></div>
+            <div class="mode-switch" aria-label="Fonte de entrada"><button id="mode-real">Controle físico</button><button id="mode-sim" class="selected">Simulador</button></div>
+          </div>
+          <div class="controller-card card">
+            <div class="device-orbit"><div class="orbit o1"></div><div class="orbit o2"></div><div class="controller-glyph">⌘</div><span class="orbit-node n1"></span><span class="orbit-node n2"></span></div>
+            <div class="device-info"><div class="connection"><i id="connection-dot" class="connection-dot online"></i><span id="connection-label">Simulador ativo</span></div><h2 id="device-name">Simulador de controle padrão</h2><div id="device-mode" class="device-mode">MODO DE SIMULAÇÃO</div><p id="device-meta" class="device-meta">4 eixos · 17 botões · layout padronizado</p><p id="disconnect-hint" class="disconnect-hint hidden">Pressione qualquer botão do controle para ativar a leitura.</p></div>
+            <div class="device-select-wrap"><select id="device-select" class="device-select hidden" aria-label="Escolher controle"><option>Nenhum controle detectado</option></select><div class="device-mini-stats"><div><span>LAYOUT</span><b id="map-type">Padrão</b></div><div><span>BOTÕES</span><b id="button-count">17</b></div></div></div>
+          </div>
+          <div class="sim-panel card" id="sim-panel">
+            <div class="section-heading compact"><div><div class="eyebrow">ENTRADA DE DEMONSTRAÇÃO</div><h2>Simule um controle</h2></div><span class="sim-key-badge"><i></i> TECLADO OU CLIQUE</span></div>
+            <div class="sim-controls">
+              <div class="sim-stick-control"><span class="sim-stick-title">ANALÓGICO ESQUERDO <small>W A S D</small></span><div class="range-line"><label>X</label><input id="sim-lx" type="range" min="-100" max="100" value="0"><label>Y</label><input id="sim-ly" type="range" min="-100" max="100" value="0"></div></div>
+              <div class="sim-stick-control"><span class="sim-stick-title">ANALÓGICO DIREITO <small>SETAS</small></span><div class="range-line"><label>X</label><input id="sim-rx" type="range" min="-100" max="100" value="0"><label>Y</label><input id="sim-ry" type="range" min="-100" max="100" value="0"></div></div>
+              <div class="sim-button-control"><span class="sim-stick-title">BOTÕES FACIAIS <small>SEGURE PARA TESTAR</small></span><div class="sim-key-row"><button class="sim-key" data-key="KeyJ">Sul <kbd>J</kbd></button><button class="sim-key" data-key="KeyK">Leste <kbd>K</kbd></button><button class="sim-key" data-key="KeyU">Oeste <kbd>U</kbd></button><button class="sim-key" data-key="KeyI">Norte <kbd>I</kbd></button></div></div>
+              <p class="sim-help">No controle físico: conecte via USB ou Bluetooth e pressione um botão. Acesso local é processado apenas no navegador.</p>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card card"><div class="stat-top"><span>ANALÓGICO ESQUERDO</span><i class="stat-glyph purple">⌖</i></div><div class="stat-value" id="stick-left-live">0%</div><div class="stat-foot"><span>Deslocamento atual</span><span class="sparkline violet"></span></div></article>
+            <article class="stat-card card"><div class="stat-top"><span>ANALÓGICO DIREITO</span><i class="stat-glyph blue">⌖</i></div><div class="stat-value" id="stick-right-live">0%</div><div class="stat-foot"><span>Deslocamento atual</span><span class="sparkline cyan"></span></div></article>
+            <article class="stat-card card"><div class="stat-top"><span>BOTÕES ATIVOS</span><i class="stat-glyph pink">✣</i></div><div class="stat-value" id="buttons-count-overview">0 ativos</div><div class="stat-foot"><span>Pressionados agora</span><span class="live-pill"><i></i> AO VIVO</span></div></article>
+            <article class="stat-card card"><div class="stat-top"><span>LEITURA DA INTERFACE</span><i class="stat-glyph teal">⌁</i></div><div class="stat-value" id="app-read-rate">—</div><div class="stat-foot"><span id="status-caption">Leituras por segundo do app</span><span class="mini-badge">APP</span></div></article>
+          </div>
+          <div class="overview-grid">
+            <section class="card overview-stick-card"><div class="section-heading"><div><div class="eyebrow">POSIÇÃO AO VIVO</div><h2>Mapa dos analógicos</h2></div><button class="text-button" data-goto="sticks">Abrir ferramentas <b>↗</b></button></div><div class="sticks-pair"><div class="stick-preview"><div class="stick-head"><span>ESQUERDO</span><b id="left-values-preview">X 0.000 · Y 0.000</b></div><canvas id="stick-left-preview" aria-label="Posição do analógico esquerdo"></canvas><div id="left-effective-preview" class="stick-foot">Zona efetiva 0%</div></div><div class="stick-preview"><div class="stick-head"><span>DIREITO</span><b id="right-values-preview">X 0.000 · Y 0.000</b></div><canvas id="stick-right-preview" aria-label="Posição do analógico direito"></canvas><div id="right-effective-preview" class="stick-foot">Zona efetiva 0%</div></div></div></section>
+            <section class="card quick-panel"><div class="eyebrow">ACESSO RÁPIDO</div><h2>Continuar teste</h2><button class="quick-link" data-goto="sticks"><span class="quick-icon purple-bg">⌖</span><span><b>Drift & deadzone</b><small>Meça e ajuste a zona efetiva</small></span><i>↗</i></button><button class="quick-link" data-goto="buttons"><span class="quick-icon blue-bg">✣</span><span><b>Botões & vibração</b><small>Valide entradas e gatilhos</small></span><i>↗</i></button><button class="quick-link delay-link" data-goto="delay"><span class="quick-icon pink-bg">◷</span><span><b>Medidor de delay</b><small>Teste de resposta visual</small></span><i>↗</i></button><div class="quick-note"><span>i</span><p>A zona morta é ajustada no app para visualização; não altera o firmware do controle.</p></div></section>
+          </div>
+          <div class="telemetry-note card"><span class="info-icon">i</span><div><b>Leitura do app não é latência física</b><p>O ritmo de atualização mostra leituras do navegador. Para o teste de resposta, use o <button class="inline-link" data-goto="delay">medidor de delay</button>; ele inclui o tempo de reação humana.</p></div><span class="telemetry-number" id="api-update-rate">—</span><span class="telemetry-caption">ATUALIZAÇÕES<br>DA API / s</span></div>
+          <div class="browser-warning hidden" id="browser-warning">Este navegador não liberou a Gamepad API. Use o Microsoft Edge ou Google Chrome para testar controles físicos; o simulador ainda pode funcionar.</div>
+        </section>
+
+        <section class="page" id="page-sticks">
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PRECISÃO E MOVIMENTO</div><h1>Analógicos</h1><p>Observe drift, aplique uma zona morta visual e meça a circularidade do movimento.</p></div>
+          <div class="sticks-pair large-stick-pair">
+            <article class="card stick-card"><div class="section-heading"><div><div class="eyebrow">STICK 01</div><h2>Analógico esquerdo</h2></div><span class="live-pill"><i></i> AO VIVO</span></div><canvas id="stick-left-tool" class="big-stick" aria-label="Posição do analógico esquerdo"></canvas><div class="stick-readings"><div><span>RAW X / Y</span><b id="left-values-tool">0.000</b></div><div><span>ZONA EFETIVA</span><b id="left-effective-tool">0%</b></div></div><button id="calibrate-left" class="primary-button">◎ Calibrar drift · 3 s</button></article>
+            <article class="card stick-card"><div class="section-heading"><div><div class="eyebrow">STICK 02</div><h2>Analógico direito</h2></div><span class="live-pill"><i></i> AO VIVO</span></div><canvas id="stick-right-tool" class="big-stick" aria-label="Posição do analógico direito"></canvas><div class="stick-readings"><div><span>RAW X / Y</span><b id="right-values-tool">0.000</b></div><div><span>ZONA EFETIVA</span><b id="right-effective-tool">0%</b></div></div><button id="calibrate-right" class="primary-button secondary">◎ Calibrar drift · 3 s</button></article>
+          </div>
+          <div class="card deadzone-card"><div class="section-heading compact"><div><div class="eyebrow">AJUSTE DE VISUALIZAÇÃO</div><h2>Zona morta (deadzone)</h2></div><span class="deadzone-value" id="deadzone-value">8%</span></div><p>Valores abaixo do limite são removidos da visualização. O ajuste fica salvo neste navegador.</p><input type="range" id="deadzone" min="0" max="30" step="1" value="8" class="neon-range" aria-label="Ajuste de zona morta"></div>
+          <div class="card calibration-card"><div class="section-heading compact"><div><div class="eyebrow">LEITURA EM REPOUSO</div><h2>Resultado da calibração</h2></div><span class="calibration-mark">DRIFT / JITTER</span></div><div class="progress-track"><div id="calibration-progress"></div></div><p id="calibration-result">A calibração de 3 segundos mede o centro e a variação enquanto o analógico fica solto; ela não compensa nem altera a leitura.</p><div class="calibration-explain"><span><b>Drift</b> · desvio médio do centro</span><span><b>Jitter</b> · variação ao redor da média</span><span>Ponto âmbar · centro médio medido</span></div></div>
+          <div class="card circle-card"><div><div class="eyebrow">TESTE DE MOVIMENTO</div><h2>Circularidade</h2><p>Gire o analógico esquerdo em 2–3 círculos completos durante 10 segundos.</p><div class="progress-track"><div id="circle-progress"></div></div><span id="circle-countdown" class="muted">Pronto para iniciar</span></div><div class="circle-score"><span>UNIFORMIDADE RADIAL · PROXY</span><b id="circularity-score">—</b><small id="circularity-coverage">Cobertura do arco em 12 setores</small><button class="primary-button" id="circle-start">Iniciar teste circular</button></div></div>
+        </section>
+
+        <section class="page" id="page-buttons">
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> ENTRADAS DIGITAIS E HÁPTICAS</div><h1>Botões e gatilhos</h1><p>Veja cada botão acender no mapa, acompanhe os gatilhos e teste a vibração quando estiver disponível.</p></div>
+          <div class="card button-test-card"><div class="section-heading"><div><div class="eyebrow">MAPEAMENTO VISUAL</div><h2>Pressione os botões do controle</h2></div><span id="buttons-count-live" class="pressed-counter">0 ativos</span></div>
+            <div class="controller-map" id="controller-map"><div class="map-side"><div class="stick-well left-well"><span>LS</span><i id="map-stick-left" data-button="10"></i></div><div class="dpad"><b data-button="12">↑</b><b data-button="13">↓</b><b data-button="14">←</b><b data-button="15">→</b></div></div><div class="map-center"><div class="controller-body"><div class="map-shoulders"><span data-button="4">L1</span><span data-button="5">R1</span></div><div class="map-triggers"><span data-button="6">L2 <i id="trigger-left-map-value">0%</i></span><span data-button="7">R2 <i id="trigger-right-map-value">0%</i></span></div><div class="center-buttons"><b data-button="8">BACK</b><b data-button="9">MENU</b><b data-button="16">HOME</b></div><div class="map-meta">UNIVERSAL<br>TESTER</div></div></div><div class="map-side right-side"><div class="face-cluster"><b class="button-pad" data-button="3"><span>▲</span><small>I</small></b><b class="button-pad" data-button="2"><span>◀</span><small>U</small></b><b class="button-pad" data-button="1"><span>▶</span><small>K</small></b><b class="button-pad" data-button="0"><span>●</span><small>J</small></b></div><div class="stick-well right-well"><span>RS</span><i data-button="11"></i></div></div></div>
+            <div class="button-map-legend"><span><i class="legend-dot"></i> Solto</span><span><i class="legend-dot on"></i> Pressionado</span><span id="input-layout-note">Layout padronizado pela API do navegador.</span></div>
+          </div>
+          <div class="trigger-grid"><article class="card trigger-card"><div class="section-heading compact"><div><div class="eyebrow">GATILHO ESQUERDO</div><h2>L2 / LT</h2></div><b id="trigger-left-value">0%</b></div><div class="meter-track"><div id="trigger-left-bar" class="meter-fill purple-fill"></div></div><p>Leitura analógica de 0 a 100%</p></article><article class="card trigger-card"><div class="section-heading compact"><div><div class="eyebrow">GATILHO DIREITO</div><h2>R2 / RT</h2></div><b id="trigger-right-value">0%</b></div><div class="meter-track"><div id="trigger-right-bar" class="meter-fill blue-fill"></div></div><p>Leitura analógica de 0 a 100%</p></article></div>
+          <div class="card vibration-card"><div class="vibration-icon">〰</div><div><div class="eyebrow">FEEDBACK HÁPTICO</div><h2>Teste de vibração</h2><p>Um pulso curto e leve; só aparece se navegador e controle oferecerem suporte.</p></div><span class="vibration-status" id="vibration-status">Simulação</span><button class="primary-button" id="vibration-button" disabled>▶ Testar vibração</button></div>
+          <div class="card raw-map"><div class="section-heading compact"><div><div class="eyebrow">DIAGNÓSTICO DE MAPEAMENTO</div><h2>Leituras dos eixos</h2></div></div><div class="axis-list" id="axis-list"><span class="muted">Aguardando dados…</span></div><div class="raw-button-title">BOTÕES REPORTADOS · VALOR ATUAL</div><div class="raw-button-list" id="raw-buttons"><span class="muted">Aguardando dados…</span></div></div>
+        </section>
+
+        <section class="page" id="page-delay">
+          <div class="page-intro delay-intro"><div class="eyebrow"><span class="eyebrow-line"></span> RESPOSTA AO ESTÍMULO</div><h1>Medidor de <em>delay.</em></h1><p>Veja quanto tempo você leva para reagir ao sinal visual usando o controle.</p></div>
+          <div class="delay-layout"><div class="delay-main card"><div class="delay-label"><span class="pulse-dot"></span> TESTE DE RESPOSTA · 5 TENTATIVAS</div><div id="delay-cue" class="delay-cue"><div class="cue-ring"><span class="cue-cross">+</span></div><strong id="delay-status">Pronto para iniciar</strong><small>Quando a luz acender, pressione qualquer botão do controle.</small></div><button id="delay-start" class="primary-button delay-start">Iniciar teste de reação</button><div class="delay-results"><div class="delay-results-head"><h3>Suas tentativas</h3><span id="delay-count">0 / 5</span></div><ol id="delay-results"><li class="empty-row">As tentativas aparecerão aqui.</li></ol></div></div>
+            <aside class="delay-side"><div class="metric-card card featured"><div class="metric-label">MÉDIA DE RESPOSTA</div><b id="delay-average">—</b><span>milissegundos</span><i class="metric-glow"></i></div><div class="metric-card card"><div class="metric-label">MEDIANA</div><b id="delay-median">—</b><span>milissegundos</span></div><div class="metric-card card"><div class="metric-label">MELHOR RESPOSTA</div><b id="delay-best">—</b><span>milissegundos</span></div><div class="delay-disclaimer card"><span class="info-icon">i</span><div><b>O que este número mede?</b><p>Tempo entre a luz na tela e a leitura do botão: inclui sua reação, a atualização da tela e o ciclo de leitura do navegador.</p><strong>Não é uma medição isolada da latência física do controle.</strong></div></div></aside></div>
+          <div class="arrival-card card"><div class="arrival-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> LEITURA DA ENTRADA FÍSICA</div><h2>Tempo da atualização até o app</h2><p>Faça 20 pressões com controle físico. Se a API informar o timestamp da amostra, calculamos quanto ela já tinha quando o app leu o estado.</p></div><label class="arrival-select-label">CONEXÃO (MARCAÇÃO MANUAL)<select id="arrival-connection"><option value="wireless">Sem fio</option><option value="wired">Cabo USB</option><option value="other">Outra</option></select></label></div><div class="arrival-action"><button class="primary-button" id="arrival-start">Iniciar medição de 20 pressões</button><span id="arrival-count">0 / 20 pressões</span><span id="arrival-status">Conecte um controle físico e mantenha-o na conexão que quer observar.</span></div><div class="arrival-metrics"><div><span>MÉDIA DA AMOSTRA</span><b id="arrival-average">—</b></div><div><span>MEDIANA</span><b id="arrival-median">—</b></div><div><span>P95</span><b id="arrival-p95">—</b></div></div><div class="arrival-compare" id="arrival-compare">Amostra API→app (conexão marcada manualmente): sem fio — · cabo USB —</div><div class="arrival-disclaimer"><b>Limite da medição:</b> isto mede a idade do estado reportado pela API quando o app o lê. Não mede o intervalo entre o contato físico no botão e a chegada do pacote de rádio ao PC. Essa parte exige um sensor/controle de referência com instante conhecido. Se o navegador não fornecer timestamp, o app mostrará “indisponível”.</div></div>
+          <div class="card delay-footnote"><span class="eyebrow">COMO INTERPRETAR</span><p>O teste visual mede reação humana + tela + navegador + entrada. O teste de amostra mede leitura do estado após a API reportar uma atualização. Nenhum deles isola a latência de rádio sem fio.</p></div>
+        </section>
+
+        <section class="page" id="page-report">
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> EXPORTAÇÃO E HISTÓRICO LOCAL</div><h1>Seu relatório</h1><p>Salve um resumo dos testes feitos nesta sessão para comparar depois.</p></div>
+          <div class="report-banner card"><div class="report-file-icon">▤</div><div><span class="eyebrow">DIAGNÓSTICO DA SESSÃO</span><h2>Relatório do controle</h2><p id="report-generated">Os dados são reunidos no seu navegador.</p></div><button class="primary-button" id="export-report">⇩ Exportar CSV</button></div>
+          <div class="report-grid"><article class="card report-block"><div class="eyebrow">DISPOSITIVO</div><h2 id="report-device">Simulador de controle padrão</h2><p>O relatório registra apenas o estado e os testes visíveis nesta sessão.</p></article><article class="card report-block"><div class="eyebrow">RESUMO DOS TESTES</div><h2 id="report-summary">Drift E — · Drift D — · 0 tentativa(s) no medidor de delay</h2><p>Faça os testes de analógicos e o medidor de delay para completar o diagnóstico.</p></article></div>
+          <div class="card report-notes"><div class="eyebrow">LIMITES DAS MEDIÇÕES</div><ul><li>A latência física do hardware não é medida isoladamente.</li><li>O medidor de delay inclui reação humana, tela e navegador.</li><li>As leituras/s e timestamps reportados pela API não indicam diretamente o polling rate do hardware.</li><li>A zona morta é um filtro visual aplicado por este app; não altera configurações internas do controle.</li></ul></div>
+        </section>
+      </div>
+      <footer class="main-footer"><span>UNIVERSAL CONTROLLER TESTER <b>PRO</b></span><span>BUILD 1.0.0 <i>·</i> FERRAMENTA LOCAL</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="controller-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
