@@ -1,0 +1,29 @@
+UNIVERSAL CONTROLLER TESTER PRO · WINDOWS PORTÁTIL
+O pacote é um app offline em HTML para Edge/Chrome, não um executável .exe nativo.
+
+COMO ABRIR
+1. Extraia a pasta para um local no seu PC.
+2. Dê dois cliques em “Abrir Universal Controller Tester PRO.bat” ou abra index.html no Edge/Chrome.
+3. Para um controle físico, conecte por USB/Bluetooth, entre em “Controle físico” e pressione um botão.
+4. Use “Simulador” para conferir a interface sem controle conectado. Atalhos: WASD analógico esquerdo; setas analógico direito/direcional; J/K/U/I face; 1/2 ombros; Q/E gatilhos; C/V cliques dos sticks; Enter/Backspace menu; H botão central.
+
+RECURSOS
+- Detecção de gamepads pelo navegador e seleção entre controles conectados.
+- Mapa visual de botões, eixos e gatilhos em tempo real.
+- Calibração de drift e jitter em repouso, deadzone visual e teste de circularidade.
+- Pulso de vibração quando o controle e o navegador oferecem suporte.
+- Medidor visual de reação com cinco tentativas, média, mediana e melhor resposta.
+- Medição opcional da idade da amostra Gamepad API até a leitura do app, com conexão sem fio/cabo marcada manualmente quando o navegador fornece timestamp.
+- Relatório CSV para abrir em Excel ou outros editores de planilha.
+- Simulador por teclado e controles na tela: WASD analógico esquerdo; setas analógico direito/direcional; J/K/U/I face; 1/2 ombros; Q/E gatilhos; C/V cliques dos sticks; Enter/Backspace menu; H botão central.
+
+MEDIÇÕES
+O medidor de delay mede o intervalo entre o estímulo visual e a leitura do botão, incluindo reação humana, tela e navegador. Ele não isola nem mede a latência física do controle.
+As leituras por segundo e as mudanças de timestamp são telemetria do app/API e não equivalem ao polling rate físico do hardware.
+O teste API→app não mede o tempo entre o contato físico no botão e a chegada do pacote sem fio ao PC. Para isso é preciso um instante físico de referência (sensor, câmera de alta velocidade ou controle de teste instrumentado). Sem timestamp utilizável, o app não inventa uma medição.
+A deadzone ajusta apenas o processamento visual deste app; não grava nada no firmware ou no controle.
+Vibração depende do suporte do modelo, driver e navegador.
+
+PRIVACIDADE E LIMITAÇÃO
+O app roda localmente, não envia dados pela rede e não requer instalação de dependências. A compatibilidade física pode variar conforme o navegador e o driver. A simulação permite verificar o funcionamento da interface, mas não substitui um controle real.
+
