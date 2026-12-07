@@ -4,7 +4,7 @@ Aplicativo em português para conferir controles no Windows, com visual neon rox
 
 ## Baixar e abrir no Windows
 
-1. Abra [Releases](https://github.com/OPresenTinho/Universal-Controller-Tester-PRO/releases) e baixe `Universal Controller Tester PRO.exe` ou o pacote ZIP x64.
+1. Baixe diretamente o [EXE standalone](https://github.com/OPresenTinho/Universal-Controller-Tester-PRO/releases/download/v1.0.0/Universal.Controller.Tester.PRO.exe) ou o [pacote ZIP x64](https://github.com/OPresenTinho/Universal-Controller-Tester-PRO/releases/download/v1.0.0/Universal-Controller-Tester-PRO-Windows-x64.zip).
 2. O Windows é x64 e precisa ter Microsoft Edge ou Google Chrome instalado. O executável abre o app em uma janela dedicada e extrai os arquivos necessários no perfil local.
 3. Conecte o controle por USB ou Bluetooth, escolha **Controle físico** no app e pressione um botão.
 
